@@ -1,0 +1,108 @@
+---
+import Drawing from "./Drawing.astro";
+import SectionHeader from "./SectionHeader.astro";
+import { drawings } from "@content/drawings";
+import { formatPeriod, revisions } from "@content/portfolio";
+
+const pad = (n: number) => String(n).padStart(2, "0");
+const items = revisions.map((r) => {
+  const drawing = drawings[r.slug];
+  if (!drawing) throw new Error(`No drawing for experience "${r.slug}"`);
+  return { rev: r.rev, drawing };
+});
+const focusPath = revisions.map((r) => r.focus.split(" ")[0]);
+---
+
+<section id="experience" data-zone="experience" aria-labelledby="experience-title">
+  <div class="wrap">
+    <SectionHeader
+      zone="B"
+      zoneLabel={`Revisions 1–${revisions.length}`}
+      title="Experience"
+      id="experience-title"
+      copy="Each revision is a drawing of a real system I worked on, laid out on the same four layers. The outline marked My scope is the part I owned. Read in order, it moves from a single feature to the whole system."
+    >
+      <p class="progression" aria-label="Focus by revision">
+        {focusPath.map((f, i) => (<>{i > 0 && <i aria-hidden="true">→</i>}<b>{f}</b></>))}
+      </p>
+    </SectionHeader>
+
+    <div class="exp-grid">
+      <div class="revs">
+        {
+          revisions.map((r) => (
+            <article class="rev" id={`rev-${r.rev}`} data-rev={r.rev}>
+              <div class="rev-top">
+                <span class="rev-no">REV {pad(r.rev)}{r.status && ` · ${r.status.toUpperCase()}`}</span>
+                <span class="rev-date">{formatPeriod(r.period)}</span>
+              </div>
+              <h3>{r.company}</h3>
+              <p class="role-line">{r.role} · {r.location}</p>
+              <span class="concern"><i>Focus</i>{r.focus}</span>
+              <p class="key"><small>Key result</small>{r.keyResult}</p>
+              <p class="summary">{r.summary}</p>
+              <ul>
+                {r.highlights.map((h) => <li>{h}</li>)}
+              </ul>
+              <div class="chips" aria-label="Stack">
+                {r.stack.map((tag) => <span>{tag}</span>)}
+              </div>
+              <figure class="mini">
+                <div class="scroll dw-wrap">
+                  <Drawing
+                    uid={`m${r.rev}`}
+                    items={[{ rev: r.rev, drawing: drawings[r.slug] }]}
+                    active={r.rev}
+                    label={`Architecture drawing of the ${r.system.toLowerCase()} at ${r.company}. My scope: ${r.scopeSummary.toLowerCase()}.`}
+                  />
+                </div>
+                <dl class="strip">
+                  <div class="s-focus"><dt>Focus</dt><dd>{r.focus}</dd></div>
+                  <div class="s-scope"><dt>My scope</dt><dd>{r.scopeSummary}</dd></div>
+                </dl>
+                <figcaption class="hint">Swipe to see the whole drawing →</figcaption>
+              </figure>
+            </article>
+          ))
+        }
+      </div>
+
+      <div class="sheet-col" aria-hidden="true">
+        <div class="sheet" data-sheet>
+          <div class="sheet-head">
+            <b>Career systems · drawing</b>
+            <div class="rev-tabs">
+              {revisions.map((r) => (
+                <button type="button" data-go={r.rev} tabindex="-1" class:list={{ on: r.rev === 1 }}>R{r.rev}</button>
+              ))}
+            </div>
+          </div>
+          <div class="dw-wrap">
+            <Drawing uid="main" items={items} active={1} />
+          </div>
+          {
+            revisions.map((r) => (
+              <dl class:list={["strip", { on: r.rev === 1 }]} data-strip={r.rev}>
+                <div class="s-rev"><dt>Rev</dt><dd>{pad(r.rev)}</dd></div>
+                <div class="s-sys"><dt>System</dt><dd>{r.system}</dd></div>
+                <div class="s-focus"><dt>Focus</dt><dd>{r.focus}</dd></div>
+                <div class="s-scope"><dt>My scope</dt><dd>{r.scopeSummary}</dd></div>
+              </dl>
+            ))
+          }
+          <div class="legend">
+            <span><svg viewBox="0 0 22 12"><rect x="1" y="2" width="20" height="8" fill="none" stroke="currentColor"></rect></svg>Component</span>
+            <span><svg viewBox="0 0 22 12"><rect x="1" y="2" width="20" height="8" fill="none" stroke="currentColor" stroke-dasharray="3 2"></rect></svg>External system</span>
+            <span><svg viewBox="0 0 22 12"><rect x="1" y="2" width="20" height="8" fill="none" stroke="currentColor" opacity=".4"></rect></svg>Outside my role</span>
+            <span class="lg-scope"><svg viewBox="0 0 22 12"><rect x="1" y="1.5" width="20" height="9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 2"></rect></svg>My scope</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initSheet } from "@scripts/sheet";
+  initSheet();
+</script>

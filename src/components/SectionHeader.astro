@@ -1,15 +1,18 @@
 ---
 type Props = {
-  eyebrow: string;
-  title: string;
+  zone: string;
+  zoneLabel: string;
+  title?: string;
   copy?: string;
+  id?: string;
 };
 
-const { eyebrow, title, copy } = Astro.props;
+const { zone, zoneLabel, title, copy, id } = Astro.props;
 ---
 
-<div class="section-header">
-  <p class="eyebrow">{eyebrow}</p>
-  <h2>{title}</h2>
-  {copy && <p>{copy}</p>}
+<div class="sec-head" data-reveal>
+  <span class="label zone-tag"><b>Zone {zone}</b> · {zoneLabel}</span>
+  {title && <h2 id={id}>{title}</h2>}
+  {copy && <p class="intro-copy">{copy}</p>}
+  <slot />
 </div>

@@ -82,21 +82,21 @@ const iconPaths: Record<string, string[]> = {
         </div>
         <div class="color-workbench">
           <label class="color-preview" for="color-picker" data-color-preview>
-            <input id="color-picker" type="color" value="#22c55e" aria-label="Choose a color" />
+            <input id="color-picker" type="color" value="#12407a" aria-label="Choose a color" />
             <span>Click to pick</span>
           </label>
           <div class="field-stack">
             <label class="field">
               <span>HEX</span>
-              <div class="field-action"><input id="hex-input" value="#22C55E" spellcheck="false" /><button type="button" data-copy-target="hex-input" aria-label="Copy HEX value">Copy</button></div>
+              <div class="field-action"><input id="hex-input" value="#12407A" spellcheck="false" /><button type="button" data-copy-target="hex-input" aria-label="Copy HEX value">Copy</button></div>
             </label>
             <label class="field">
               <span>RGB</span>
-              <div class="field-action"><input id="rgb-output" value="rgb(34, 197, 94)" readonly /><button type="button" data-copy-target="rgb-output" aria-label="Copy RGB value">Copy</button></div>
+              <div class="field-action"><input id="rgb-output" value="rgb(18, 64, 122)" readonly /><button type="button" data-copy-target="rgb-output" aria-label="Copy RGB value">Copy</button></div>
             </label>
             <label class="field">
               <span>HSL</span>
-              <div class="field-action"><input id="hsl-output" value="hsl(142, 71%, 45%)" readonly /><button type="button" data-copy-target="hsl-output" aria-label="Copy HSL value">Copy</button></div>
+              <div class="field-action"><input id="hsl-output" value="hsl(213, 74%, 27%)" readonly /><button type="button" data-copy-target="hsl-output" aria-label="Copy HSL value">Copy</button></div>
             </label>
           </div>
         </div>
@@ -306,7 +306,7 @@ const iconPaths: Record<string, string[]> = {
     };
     hexInput?.addEventListener("input", () => updateColor(hexInput.value));
     colorPicker?.addEventListener("input", () => updateColor(colorPicker.value));
-    updateColor("#22C55E");
+    updateColor("#12407A");
 
     let validatorFormat = "json";
     root.querySelectorAll<HTMLButtonElement>("[data-format]").forEach((button) => {

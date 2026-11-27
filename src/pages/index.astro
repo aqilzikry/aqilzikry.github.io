@@ -1,28 +1,27 @@
 ---
 import About from "@components/About.astro";
-import ExperienceTimeline from "@components/ExperienceTimeline.astro";
+import Contact from "@components/Contact.astro";
+import Experience from "@components/Experience.astro";
 import Footer from "@components/Footer.astro";
 import Hero from "@components/Hero.astro";
 import Nav from "@components/Nav.astro";
-import ProjectGrid from "@components/ProjectGrid.astro";
-import TechStack from "@components/TechStack.astro";
+import Projects from "@components/Projects.astro";
+import Stack from "@components/Stack.astro";
 import ToolsPreview from "@components/ToolsPreview.astro";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import { profile } from "@content/portfolio";
 ---
 
-<BaseLayout
-  title={`${profile.name} - Enterprise Software Engineer`}
-  description={profile.summary}
->
-  <Nav />
-  <main>
+<BaseLayout title={`${profile.name} · Software Engineer, Systems Design`} description={profile.summary}>
+  <Nav page="home" />
+  <main id="main">
     <Hero />
     <About />
-    <ExperienceTimeline />
-    <ProjectGrid />
-    <TechStack />
+    <Experience />
+    <Projects />
+    <Stack />
     <ToolsPreview />
+    <Contact />
   </main>
   <Footer />
 </BaseLayout>

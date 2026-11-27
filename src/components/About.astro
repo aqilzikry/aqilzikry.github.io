@@ -11,36 +11,45 @@ const facts = [
   { label: "Based in", value: profile.location },
   { label: "Experience", value: `${years}+ years, ${experience.length} teams` },
   { label: "Domains", value: profile.domains.join(", ") },
+  { label: "Deepest in", value: profile.deepestIn },
 ];
 ---
 
-<section class="section-shell about-section" id="about">
-  <SectionHeader eyebrow="About" title="Systems thinker, AI-augmented by default." />
-
-  <div class="about-grid">
-    <div class="about-card">
-      <div class="about-portrait">
-        {
-          profile.photo ? (
-            <img src={profile.photo} alt={`Portrait of ${profile.name}`} width="160" height="160" loading="lazy" />
-          ) : (
-            <span aria-hidden="true">{initials}</span>
-          )
-        }
+<section id="about" data-zone="about" aria-labelledby="about-title">
+  <div class="wrap">
+    <SectionHeader zone="A" zoneLabel="General notes" title="About" id="about-title" />
+    <div class="about-grid">
+      <div class="spec-card">
+        <div class="portrait">
+          {
+            profile.photo ? (
+              <img src={profile.photo} alt={`Portrait of ${profile.name}`} width="132" height="132" loading="lazy" />
+            ) : (
+              <div class="ring" aria-hidden="true"><span>{initials}</span></div>
+            )
+          }
+          <small aria-hidden="true">FIG. 1</small>
+        </div>
+        <dl>
+          {
+            facts.map((fact) => (
+              <div>
+                <dt>{fact.label}</dt>
+                <dd>{fact.value}</dd>
+              </div>
+            ))
+          }
+        </dl>
       </div>
-      <dl class="about-facts">
-        {
-          facts.map((fact) => (
-            <div>
-              <dt>{fact.label}</dt>
-              <dd>{fact.value}</dd>
-            </div>
-          ))
-        }
-      </dl>
-    </div>
-    <div class="about-copy">
-      {profile.about.map((paragraph) => <p>{paragraph}</p>)}
+      <div class="about-copy">
+        {profile.about.map((paragraph) => <p>{paragraph}</p>)}
+        <div class="notes">
+          <span class="label">Notes</span>
+          <ol>
+            {profile.signals.map((signal) => <li>{signal}</li>)}
+          </ol>
+        </div>
+      </div>
     </div>
   </div>
 </section>

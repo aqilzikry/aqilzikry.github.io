@@ -1,0 +1,41 @@
+---
+import Icon from "./Icon.astro";
+import SectionHeader from "./SectionHeader.astro";
+import { experience, profile } from "@content/portfolio";
+
+const next = experience.length + 1;
+---
+
+<section class="signoff" id="contact" data-zone="contact" aria-labelledby="contact-title">
+  <div class="wrap">
+    <SectionHeader zone="F" zoneLabel="Sign-off" />
+    <div class="so-grid">
+      <div class="so-main">
+        <span class="label">Next revision</span>
+        <h2 id="contact-title">Rev {next} is open.</h2>
+        <p>{profile.nextRole}</p>
+        <div class="email-row">
+          <a class="email" href={`mailto:${profile.email}`} data-email>{profile.email}</a>
+          <button class="copy" type="button" data-copy-email>Copy</button>
+          <span class="sr-only" aria-live="polite" data-copy-status></span>
+        </div>
+        <div class="actions">
+          <a class="btn primary" href={profile.resume}><Icon name="download" />Download CV (PDF)</a>
+          <a class="btn quiet" href={profile.linkedin} rel="me"><Icon name="linkedin" />LinkedIn</a>
+          <a class="btn quiet" href={profile.github} rel="me"><Icon name="github" />GitHub</a>
+        </div>
+      </div>
+      <div class="so-side">
+        <dl class="approval">
+          <div><dt>Prepared by</dt><dd>{profile.name}</dd></div>
+          <div><dt>Reviewed by</dt><dd>You</dd></div>
+          <div><dt>Revisions</dt><dd>{experience.length} roles, {profile.startedYear} – now</dd></div>
+          <div><dt>Location</dt><dd>{profile.location.split(",")[0]}, {profile.country}</dd></div>
+        </dl>
+        <div class="stamp-zone" aria-hidden="true">
+          <div class="stamp" data-stamp><b>Issued for review</b><span>Sheet complete · Rev {experience.length}</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

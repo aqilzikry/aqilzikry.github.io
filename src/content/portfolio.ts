@@ -1,4 +1,6 @@
 export type Experience = {
+  /** Key into `drawings` in ./drawings.ts */
+  slug: string;
   company: string;
   role: string;
   period: string;
@@ -8,6 +10,20 @@ export type Experience = {
   summary: string;
   highlights: string[];
   stack: string[];
+  /** What this role taught me to own. Shown as the revision's focus. */
+  focus: string;
+  /** The system drawn for this revision. */
+  system: string;
+  /** One-line description of the outlined scope on the drawing. */
+  scopeSummary: string;
+};
+
+export type ProjectDiagram = {
+  /** Three steps drawn left to right: [label, detail]. */
+  nodes: [string, string][];
+  /** Draw a return arrow from the last step back to the first. */
+  loop?: boolean;
+  foot: { label: string; text: string };
 };
 
 export type Project = {
@@ -16,12 +32,18 @@ export type Project = {
   summary: string;
   impact: string;
   stack: string[];
-  image: string;
-  replacementFile: string;
+  diagram: ProjectDiagram;
   links?: {
     label: string;
     href: string;
   }[];
+};
+
+export type BomPart = {
+  part: string;
+  layer: string;
+  /** Experience slugs where this part was used. */
+  usedAt: string[];
 };
 
 export const profile = {
@@ -29,6 +51,7 @@ export const profile = {
   role: "Software engineer",
   roleFocus: "AI-augmented systems design",
   location: "Cyberjaya, Selangor",
+  country: "Malaysia",
   email: "aqilzikry97@gmail.com",
   github: "https://github.com/aqilzikry",
   linkedin: "https://www.linkedin.com/in/aqilzikry-arman",
@@ -36,6 +59,8 @@ export const profile = {
   // Optional: drop a square photo in /public (e.g. /profile.jpg) and set its path here.
   photo: "" as string,
   startedYear: 2021,
+  status: "Open to senior roles",
+  deepestIn: ".NET, C#, SQL Server",
   currently: "Architecting internal platforms for supervisors, workforce planning, and access control at RBC, delivered with agentic AI workflows.",
   headline: "I design and ship reliable enterprise systems, orchestrating AI coding agents to move from idea to production faster, without trading off quality.",
   summary:
@@ -52,10 +77,14 @@ export const profile = {
     "15+ minute SQL queries tuned to sub-second response",
     "Banking and government systems experience",
   ],
+  nextRole:
+    "I'm working toward a senior, architecture-focused role. If you're hiring for one, or have a system that needs designing, I'd like to hear about it.",
 };
 
+/** Most recent first. The experience section reads it oldest first, as revisions 1 to N. */
 export const experience: Experience[] = [
   {
+    slug: "rbc",
     company: "RBC",
     role: "Software Engineer",
     period: "Nov 2025 - Present",
@@ -72,9 +101,13 @@ export const experience: Experience[] = [
       "Use AI agents to raise delivery velocity and code quality through broader test coverage, faster reviews, and quicker turnaround on features and fixes, with every change reviewed against architectural and security standards.",
     ],
     stack: [".NET", "SQL Server", "System design", "AI coding agents", "Enterprise dashboards", "Access control"],
+    focus: "Architecture",
+    system: "Internal workforce platforms",
+    scopeSummary: "Boundaries, data models, contracts",
   },
   {
-    company: "activpayroll Sdn. Bhd.",
+    slug: "activpayroll",
+    company: "activpayroll",
     role: "Software Engineer",
     period: "May 2024 - Nov 2025",
     keyResult: "Month-end SQL queries cut from 15+ minutes to under a second",
@@ -88,8 +121,12 @@ export const experience: Experience[] = [
       "Used Azure DevOps CI/CD and Agile delivery to reduce production defects and meet delivery deadlines.",
     ],
     stack: ["ASP.NET", "C#", "Angular", "TypeScript", "MSSQL", "Docker", "Azure DevOps"],
+    focus: "Performance",
+    system: "Payroll platform",
+    scopeSummary: "Payroll APIs, database and pipeline",
   },
   {
+    slug: "fpt",
     company: "FPT Software Malaysia",
     role: "Software Developer",
     period: "Aug 2023 - May 2024",
@@ -104,8 +141,12 @@ export const experience: Experience[] = [
       "Implemented Auth0 and custom JWT authentication to strengthen API security.",
     ],
     stack: ["ASP.NET Core", "Node.js", "React", "Angular", "MSSQL", "MongoDB", "Auth0"],
+    focus: "Security & integration",
+    system: "Production APIs for client apps",
+    scopeSummary: "Auth, APIs and data stores",
   },
   {
+    slug: "wph",
     company: "WPH Digital Ltd",
     role: "Full Stack Developer",
     period: "May 2022 - Aug 2023",
@@ -120,8 +161,12 @@ export const experience: Experience[] = [
       "Implemented security measures for sensitive data and compliance requirements.",
     ],
     stack: ["C#", ".NET", "Java", "JSP", "Vue", "TypeScript", "MSSQL", "Sass"],
+    focus: "Delivery",
+    system: "Government agency portals",
+    scopeSummary: "Full stack, plus the release workflow",
   },
   {
+    slug: "silverlake",
     company: "Silverlake Axis",
     role: "Java Programmer",
     period: "Dec 2021 - Apr 2022",
@@ -135,6 +180,9 @@ export const experience: Experience[] = [
       "Collaborated with stakeholders on requirements and banking-system architecture.",
     ],
     stack: ["Java", "Spring Boot", "Hibernate", "JSP", "MSSQL", "Jenkins"],
+    focus: "Features",
+    system: "Public-bank platform",
+    scopeSummary: "Feature slices, screen to database",
   },
 ];
 
@@ -147,8 +195,14 @@ export const projects: Project[] = [
     impact:
       "Built as a grant-backed learning platform with custom content flows, self-managed hosting, and machine-learning integration.",
     stack: ["React", "Mantine UI", "Python", "Flask", "Laravel", "InertiaJS", "GitHub Actions"],
-    image: "https://placehold.co/960x640/0f172a/22c55e?text=MyEasyProg",
-    replacementFile: "myeasyprog-dashboard.jpg",
+    diagram: {
+      nodes: [
+        ["Student & teacher UI", "React · Mantine"],
+        ["Web app", "Laravel · Inertia"],
+        ["Tutor service", "Python · Flask · ML"],
+      ],
+      foot: { label: "Delivery", text: "GitHub Actions → self-hosted server" },
+    },
   },
   {
     name: "SmartAlgebra",
@@ -158,8 +212,15 @@ export const projects: Project[] = [
     impact:
       "Highlights the product side of development: clear flows, helpful feedback, and purposeful interface design.",
     stack: ["Web app", "Learning UX", "Frontend engineering"],
-    image: "https://placehold.co/960x640/111827/38bdf8?text=SmartAlgebra",
-    replacementFile: "smartalgebra-preview.jpg",
+    diagram: {
+      nodes: [
+        ["Practice problem", "guided"],
+        ["Student attempt", "step by step"],
+        ["Feedback", "what to try next"],
+      ],
+      loop: true,
+      foot: { label: "Loop", text: "every attempt gets useful feedback" },
+    },
   },
   {
     name: "TNB Switch Gear Monitoring",
@@ -169,37 +230,67 @@ export const projects: Project[] = [
     impact:
       "Transforms maintenance planning into a clearer operational view with dashboard-first reporting.",
     stack: ["Python", "FastAPI", "React", "Tremor UI", "GitLab", "Docker"],
-    image: "https://placehold.co/960x640/111827/a3e635?text=Monitoring+Dashboard",
-    replacementFile: "tnb-monitoring-dashboard.jpg",
+    diagram: {
+      nodes: [
+        ["Maintenance dashboard", "React · Tremor"],
+        ["API", "FastAPI"],
+        ["Insight model", "Python · ML"],
+      ],
+      foot: { label: "Delivery", text: "GitLab CI → Docker" },
+    },
   },
 ];
 
-export const techGroups = [
-  {
-    label: "Backend",
-    items: [".NET", "C#", "Node.js", "Fastify", "Java Spring Boot", "Python Flask", "FastAPI", "REST API"],
-  },
-  {
-    label: "Frontend",
-    items: ["React", "Angular", "Next.js", "Vue", "TypeScript", "Tailwind CSS", "Astro"],
-  },
-  {
-    label: "Database",
-    items: ["SQL Server", "MySQL", "PostgreSQL", "MongoDB"],
-  },
-  {
-    label: "DevOps",
-    items: ["Azure DevOps", "GitHub Actions", "GitLab CI", "Docker", "Linux", "AWS", "VPS hosting"],
-  },
+/** Parts list: which roles used each part. Sorted by how long it has been in use. */
+export const bom: BomPart[] = [
+  { part: "SQL Server", layer: "Data", usedAt: ["silverlake", "wph", "fpt", "activpayroll", "rbc"] },
+  { part: ".NET · C#", layer: "Services", usedAt: ["wph", "fpt", "activpayroll", "rbc"] },
+  { part: "Java · JSP", layer: "Services", usedAt: ["silverlake", "wph"] },
+  { part: "Angular", layer: "Clients", usedAt: ["fpt", "activpayroll"] },
+  { part: "TypeScript", layer: "Clients", usedAt: ["wph", "activpayroll"] },
+  { part: "React", layer: "Clients", usedAt: ["fpt"] },
+  { part: "Vue", layer: "Clients", usedAt: ["wph"] },
+  { part: "Node.js", layer: "Services", usedAt: ["fpt"] },
+  { part: "Spring Boot · Hibernate", layer: "Services", usedAt: ["silverlake"] },
+  { part: "MongoDB", layer: "Data", usedAt: ["fpt"] },
+  { part: "Auth0 · JWT", layer: "Edge", usedAt: ["fpt"] },
+  { part: "Azure DevOps", layer: "Delivery", usedAt: ["activpayroll"] },
+  { part: "Docker", layer: "Delivery", usedAt: ["activpayroll"] },
+  { part: "Jenkins", layer: "Delivery", usedAt: ["silverlake"] },
+  { part: "System design", layer: "Architecture", usedAt: ["rbc"] },
+  { part: "AI coding agents", layer: "Delivery", usedAt: ["rbc"] },
+];
+
+export const alsoUsed = [
+  "Python Flask",
+  "FastAPI",
+  "Laravel",
+  "Fastify",
+  "Next.js",
+  "Tailwind CSS",
+  "Astro",
+  "PostgreSQL",
+  "MySQL",
+  "GitHub Actions",
+  "GitLab CI",
+  "AWS",
+  "Linux",
+  "VPS hosting",
 ];
 
 export const tools = [
-  "Color converter",
-  "JSON/XML validator",
-  "JWT decoder",
-  "Base64 encoder",
-  "URL encoder",
-  "Timezone converter",
-  "Budget calculator",
-  "Deadline countdown",
+  { id: "color", name: "Color converter" },
+  { id: "validator", name: "JSON/XML validator" },
+  { id: "jwt", name: "JWT decoder" },
+  { id: "base64", name: "Base64 encoder" },
+  { id: "url", name: "URL encoder" },
+  { id: "timezone", name: "Timezone converter" },
+  { id: "budget", name: "Budget calculator" },
+  { id: "deadline", name: "Deadline countdown" },
 ];
+
+/** Experience oldest first, numbered as revisions. */
+export const revisions = [...experience].reverse().map((item, index) => ({ ...item, rev: index + 1 }));
+
+export const formatPeriod = (period: string) => period.replace(" - ", " – ");
+export const periodStart = (period: string) => period.split(" - ")[0];
