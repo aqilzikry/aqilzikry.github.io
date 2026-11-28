@@ -1,0 +1,42 @@
+---
+import type { ProjectDiagram } from "@content/portfolio";
+
+type Props = { diagram: ProjectDiagram; uid: string; label: string };
+
+const { diagram, uid, label } = Astro.props;
+const fit = (text: string, room: number, perEm: number, max: number) =>
+  Number(Math.min(max, room / (text.length * perEm)).toFixed(2));
+const marker = `ah-${uid}`;
+const nodes = diagram.nodes.map(([l, s], i) => ({
+  l,
+  s,
+  x: 3 + i * 39,
+  ls: fit(l, 29, 0.43, 4),
+  ss: fit(s, 29, 0.6, 2.55),
+}));
+const lastX = nodes[nodes.length - 1].x;
+---
+
+<svg class="dw" viewBox="0 0 120 42" role="img" aria-label={label}>
+  <defs>
+    <marker id={marker} viewBox="0 0 6 6" refX="6" refY="3" markerWidth="2.1" markerHeight="2.1" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path class="ah" d="M0 0 L6 3 L0 6 Z"></path>
+    </marker>
+  </defs>
+  {
+    nodes.map((n, i) => (
+      <>
+        <g class="node" transform={`translate(${n.x} 6)`}>
+          <rect class="shape" pathLength="1" x="0" y="0" width="32" height="13" rx="0.7"></rect>
+          <text class="lbl" x="16" y="5.9" style={`font-size:${n.ls}px`}>{n.l}</text>
+          <text class="sub" x="16" y="10.1" style={`font-size:${n.ss}px`}>{n.s}</text>
+        </g>
+        {i < nodes.length - 1 && <path class="edge" pathLength="1" d={`M${n.x + 32} 12.5 H${n.x + 38.7}`} marker-end={`url(#${marker})`}></path>}
+      </>
+    ))
+  }
+  {diagram.loop && <path class="edge" pathLength="1" d={`M${lastX + 16} 19 V24 H19 V19.3`} marker-end={`url(#${marker})`}></path>}
+  <line class="sep" x1="3" y1="29" x2="113" y2="29"></line>
+  <text class="rowlbl" x="3" y="35">{diagram.foot.label.toUpperCase()}</text>
+  <text class="sub" x="21" y="35" style="text-anchor:start">{diagram.foot.text}</text>
+</svg>

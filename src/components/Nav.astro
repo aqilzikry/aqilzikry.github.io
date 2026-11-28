@@ -1,33 +1,45 @@
 ---
-import Icon from "./Icon.astro";
-import { profile } from "@content/portfolio";
+import { experience, profile } from "@content/portfolio";
 
-const links = [
-  { label: "About", href: "/#about" },
-  { label: "Experience", href: "/#experience" },
-  { label: "Projects", href: "/#projects" },
-  { label: "Stack", href: "/#stack" },
-  { label: "Tools", href: "/tools/" },
+type Props = {
+  /** "home" links to sections on this page; any other page links back to them. */
+  page?: "home" | "tools";
+};
+
+const { page = "home" } = Astro.props;
+const base = page === "home" ? "" : "/";
+const rev = experience.length;
+
+const zones = [
+  { zone: "about", letter: "A", label: "About" },
+  { zone: "experience", letter: "B", label: "Experience" },
+  { zone: "projects", letter: "C", label: "Projects" },
+  { zone: "stack", letter: "D", label: "Stack" },
+  { zone: "tools", letter: "E", label: "Tools" },
+  { zone: "contact", letter: "F", label: "Contact" },
 ];
 ---
 
-<header class="site-header">
-  <a class="brand" href="/#top" aria-label="Aqilzikry Arman home">
-    <span>AA.</span>
-  </a>
-  <nav class="site-nav" aria-label="Primary navigation">
-    {
-      links.map((link) => (
-        <a href={link.href}>{link.label}</a>
-      ))
-    }
-  </nav>
-  <div class="nav-actions">
-    <a class="icon-link" href={profile.github} aria-label="GitHub profile">
-      <Icon name="github" />
+<header class="nav" data-nav>
+  <div class="wrap">
+    <a class="brand" href={page === "home" ? "#top" : "/"} aria-label={page === "home" ? "Back to top" : `${profile.name}, home`}>
+      <b>AA</b><span>{profile.name} · Rev {rev}</span>
     </a>
-    <a class="icon-link" href={profile.linkedin} aria-label="LinkedIn profile">
-      <Icon name="linkedin" />
-    </a>
+    <nav class="zones" aria-label="Sections">
+      {
+        zones.map((z) => {
+          const href = z.zone === "tools" && page === "tools" ? "/tools/" : `${base}#${z.zone}`;
+          const current = page === "tools" && z.zone === "tools";
+          return (
+            <a href={href} data-zone={z.zone} class:list={{ on: current }} aria-current={current ? "page" : undefined}>
+              <i aria-hidden="true">{z.letter}</i>
+              <span>{z.label}</span>
+            </a>
+          );
+        })
+      }
+    </nav>
+    <a class="nav-cv" href={profile.resume}>CV <span aria-hidden="true">↓</span></a>
   </div>
+  <div class="progress" data-progress></div>
 </header>

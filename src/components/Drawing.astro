@@ -1,0 +1,87 @@
+---
+import { gridLines, layoutDrawing, rowLabels, VIEWBOX, type Drawing } from "@lib/drawing";
+
+type Props = {
+  /** Unique per page; used for the arrowhead marker id. */
+  uid: string;
+  /** One frame per revision. A standalone drawing passes a single item. */
+  items: { rev: number; drawing: Drawing }[];
+  /** Revision shown before any script runs. */
+  active: number;
+  label?: string;
+};
+
+const { uid, items, active, label } = Astro.props;
+const frames = items.map((item) => ({ rev: item.rev, ...layoutDrawing(item.drawing) }));
+const scopes = Object.fromEntries(frames.map((f) => [f.rev, f.scope]));
+const initial = scopes[active] ?? frames[0].scope;
+const marker = `ah-${uid}`;
+---
+
+<svg
+  class="dw"
+  viewBox={VIEWBOX}
+  role={label ? "img" : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : "true"}
+  data-scopes={JSON.stringify(scopes)}
+>
+  <defs>
+    <marker id={marker} viewBox="0 0 6 6" refX="6" refY="3" markerWidth="2.1" markerHeight="2.1" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path class="ah" d="M0 0 L6 3 L0 6 Z"></path>
+    </marker>
+  </defs>
+  {gridLines.map((l) => <line class="sep" {...l}></line>)}
+  {rowLabels.map((l) => <text class="rowlbl" x={l.x} y={l.y}>{l.text.toUpperCase()}</text>)}
+
+  {
+    frames.map((frame) => (
+      <g class:list={["frame", { on: frame.rev === active }]} data-rev={frame.rev}>
+        <g>
+          {frame.edges.map((e) => (
+            <path class:list={["edge", { faded: e.f }]} pathLength="1" d={e.d} marker-end={`url(#${marker})`}></path>
+          ))}
+        </g>
+        <g>
+          {frame.nodes.map((n) => (
+            <g class:list={["node", `t-${n.t ?? "box"}`, { faded: n.f }]} transform={`translate(${n.x} ${n.y})`} style={`--d:${n.delay}s`}>
+              {n.shape ? (
+                <>
+                  <path class="shape" pathLength="1" d={n.shape}></path>
+                  <path class="lip" d={n.lip}></path>
+                </>
+              ) : (
+                <rect class="shape" pathLength="1" x="0" y="0" width={n.w} height={n.h} rx="0.7"></rect>
+              )}
+              {n.t === "agent" && <path class="glyph" d="M3.6 4.4 L4.2 5.9 L5.7 6.5 L4.2 7.1 L3.6 8.6 L3 7.1 L1.5 6.5 L3 5.9 Z"></path>}
+              {n.t === "lock" && (
+                <>
+                  <rect class="glyph" x={n.w - 4.2} y="2.4" width="2.6" height="2" rx="0.3"></rect>
+                  <path class="glyph-l" d={`M${n.w - 3.6} 2.4 V1.7 A0.7 0.7 0 0 1 ${n.w - 2.2} 1.7 V2.4`}></path>
+                </>
+              )}
+              <text class="lbl" x={n.labelX} y={n.labelY} style={`font-size:${n.labelSize}px`}>{n.l}</text>
+              {n.s && <text class="sub" x={n.labelX} y={n.subY} style={`font-size:${n.subSize}px`}>{n.s}</text>}
+            </g>
+          ))}
+        </g>
+        <g>
+          {frame.callouts.map((c) => (
+            <g class="co">
+              <circle cx={c.ax} cy={c.ay} r="0.75"></circle>
+              {c.lead && <path d={`M${c.ax} ${c.ay} H${c.lead}`}></path>}
+              <text class="k" x={c.tx} y={c.ty} text-anchor={c.anchor === "end" ? "end" : undefined}>{c.k.toUpperCase()}</text>
+              <text class="v" x={c.tx} y={c.ty + 3.9} text-anchor={c.anchor === "end" ? "end" : undefined}>{c.v}</text>
+            </g>
+          ))}
+        </g>
+      </g>
+    ))
+  }
+
+  <g class="scope">
+    <rect class="box" rx="1.2" x={initial.x} y={initial.y} width={initial.w} height={initial.h}></rect>
+    <rect class="tag" width="15.5" height="3.6" x={initial.x} y={initial.y - 3.6}></rect>
+    <text x={initial.x + 1.4} y={initial.y - 1.05}>MY SCOPE</text>
+  </g>
+</svg>

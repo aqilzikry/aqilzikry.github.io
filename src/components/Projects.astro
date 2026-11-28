@@ -1,0 +1,53 @@
+---
+import Icon from "./Icon.astro";
+import ProjectDiagram from "./ProjectDiagram.astro";
+import SectionHeader from "./SectionHeader.astro";
+import { projects } from "@content/portfolio";
+---
+
+<section id="projects" data-zone="projects" aria-labelledby="projects-title">
+  <div class="wrap">
+    <SectionHeader
+      zone="C"
+      zoneLabel="Detail drawings"
+      title="Projects"
+      id="projects-title"
+      copy="Products built end to end, outside the day job. Each one is drawn as the system it actually is."
+    />
+    <div class="proj-grid">
+      {
+        projects.map((project, i) => (
+          <article class="proj">
+            <div class="detail">
+              <span class="dno" aria-hidden="true">DETAIL C{i + 1}</span>
+              <ProjectDiagram
+                diagram={project.diagram}
+                uid={`p${i + 1}`}
+                label={`How ${project.name} works: ${project.diagram.nodes.map((n) => n[0]).join(", then ")}.`}
+              />
+            </div>
+            <div class="proj-body">
+              <span class="label">{project.type}</span>
+              <h3>{project.name}</h3>
+              <p>{project.summary}</p>
+              <p class="impact">{project.impact}</p>
+              <div class="chips" aria-label="Stack">
+                {project.stack.map((tag) => <span>{tag}</span>)}
+              </div>
+              {project.links?.length && (
+                <div class="proj-links">
+                  {project.links.map((link) => (
+                    <a href={link.href}>
+                      {link.label}
+                      <Icon name="arrow" />
+                    </a>
+                  ))}
+                </div>
+              )}
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

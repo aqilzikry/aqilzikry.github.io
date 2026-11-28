@@ -1,0 +1,75 @@
+---
+import SectionHeader from "./SectionHeader.astro";
+import { alsoUsed, bom, revisions } from "@content/portfolio";
+
+const latest = revisions.length;
+const year = (period: string) => period.match(/\d{4}/)?.[0] ?? "";
+
+const rows = bom.map((part, i) => {
+  const used = revisions.filter((r) => part.usedAt.includes(r.slug));
+  const first = used[0];
+  const last = used[used.length - 1];
+  let span = "";
+  if (first && last) {
+    if (last.rev === latest) span = `${year(first.period)} – now`;
+    else if (first === last) span = year(first.period);
+    else span = `${year(first.period)} – ${year(last.period)}`;
+  }
+  return {
+    no: String(i + 1).padStart(2, "0"),
+    part: part.part,
+    layer: part.layer,
+    span,
+    cells: revisions.map((r) => ({ rev: r.rev, on: part.usedAt.includes(r.slug), company: r.company })),
+  };
+});
+---
+
+<section id="stack" data-zone="stack" aria-labelledby="stack-title">
+  <div class="wrap">
+    <SectionHeader
+      zone="D"
+      zoneLabel="Bill of materials"
+      title="Stack"
+      id="stack-title"
+      copy="The parts list for every revision above. Dots show which roles used each part; the highlighted dot is my current role."
+    />
+    <div class="bom-wrap">
+      <table class="bom">
+        <caption class="sr-only">Technologies and the roles where I used them</caption>
+        <thead>
+          <tr>
+            <th class="no" scope="col">Item</th>
+            <th scope="col">Part</th>
+            <th class="cat" scope="col">Layer</th>
+            {revisions.map((r) => <th class="rv" scope="col" title={`${r.company}, ${year(r.period)}`}>R{r.rev}</th>)}
+            <th class="span" scope="col">Used</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            rows.map((row) => (
+              <tr>
+                <td class="no">{row.no}</td>
+                <th class="part" scope="row">{row.part}</th>
+                <td class="cat">{row.layer}</td>
+                {row.cells.map((c) => (
+                  <td class="rv">
+                    <i class:list={{ on: c.on, cur: c.on && c.rev === latest }} role="img" aria-label={`${c.on ? "Used" : "Not used"} at ${c.company}`}></i>
+                  </td>
+                ))}
+                <td class="span">{row.span}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+    <div class="also">
+      <span class="label">Also in projects and side work</span>
+      <div class="chips">
+        {alsoUsed.map((item) => <span>{item}</span>)}
+      </div>
+    </div>
+  </div>
+</section>

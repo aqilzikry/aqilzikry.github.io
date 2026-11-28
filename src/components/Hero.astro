@@ -1,53 +1,76 @@
 ---
 import Icon from "./Icon.astro";
-import HeroDataFlow from "./HeroDataFlow.astro";
-import { profile } from "@content/portfolio";
+import { experience, periodStart, profile } from "@content/portfolio";
+
+const [first, ...rest] = profile.name.split(" ");
+const last = rest.join(" ");
+const total = experience.length;
+const firstYear = profile.startedYear;
 ---
 
-<section class="hero section-shell" id="top">
-  <div class="hero-copy">
-    <p class="eyebrow">{profile.location.split(",")[0]}, Malaysia · Shipping since {profile.startedYear}</p>
-    <h1>{profile.name}</h1>
-    <p class="hero-roles">
-      <span class="hero-role">{profile.role}</span>
-      <span class="hero-focus">
-        <span class="hero-focus-dot" aria-hidden="true"></span>
-        {profile.roleFocus}
-      </span>
-    </p>
-    <p class="hero-summary">{profile.headline}</p>
-    <p class="hero-currently">
-      <span class="status-dot" aria-hidden="true"></span>
-      <span><b>Currently:</b> {profile.currently}</span>
-    </p>
-    <div class="hero-actions" aria-label="Primary actions">
-      <a class="button button-primary" href={`mailto:${profile.email}`}>
-        <Icon name="mail" />
-        Contact me
-      </a>
-      <a class="button button-secondary" href={profile.resume}>
-        <Icon name="download" />
-        Download CV
-      </a>
-    </div>
-    <div class="signal-grid" aria-label="Career highlights">
-      {profile.signals.map((signal) => <span>{signal}</span>)}
-    </div>
-  </div>
-  <div class="hero-visual" aria-label="Profile placeholder">
-    <div class="terminal-card workbench-window">
-      <div class="terminal-bar" aria-hidden="true">
-        <span></span>
-        <span></span>
-        <span></span>
-      </div>
-      <div class="flow-frame">
-        <HeroDataFlow />
-      </div>
-      <div class="terminal-lines" aria-hidden="true">
-        <span><b>$</b> dotnet build enterprise-dashboard</span>
-        <span><b>&gt;</b> optimized SQL query: 15m -> &lt;1s</span>
-        <span><b>&gt;</b> shipped internal tools with clean interfaces</span>
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="sheet-frame">
+      <span class="fl t"></span><span class="fl r"></span><span class="fl b"></span><span class="fl l"></span>
+      <div class="ticks" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
+      <div class="hero-grid">
+        <div class="hero-main">
+          <p class="label" data-in style="--d:.05s">Online résumé · Sheet 1 of 1 · Rev {total}</p>
+          <h1 aria-label={profile.name}>
+            <span class="name-line" aria-hidden="true"><span style="--d:.12s">{first}</span></span>
+            <span class="name-line" aria-hidden="true"><span style="--d:.22s">{last}</span></span>
+          </h1>
+          <p class="role" data-in style="--d:.45s">
+            <span>{profile.role}</span><span class="focus">{profile.roleFocus}</span>
+          </p>
+          <p class="lede" data-in style="--d:.55s">{profile.headline}</p>
+          <p class="now" data-in style="--d:.65s">
+            <span class="dot" aria-hidden="true"></span>
+            <span><b>Currently</b> {profile.currently}</span>
+          </p>
+          <div class="actions" data-in style="--d:.75s">
+            <a class="btn primary" href={`mailto:${profile.email}`}><Icon name="mail" />Email me</a>
+            <a class="btn" href={profile.resume}><Icon name="download" />Download CV</a>
+            <a class="btn quiet" href={profile.github} rel="me"><Icon name="github" />GitHub</a>
+            <a class="btn quiet" href={profile.linkedin} rel="me"><Icon name="linkedin" />LinkedIn</a>
+          </div>
+        </div>
+
+        <aside class="titleblock" aria-label="Career summary">
+          <div class="tb-row"><b>Revision history</b><span class="label">{firstYear} → now</span></div>
+          <table class="rev-table">
+            <caption class="sr-only">Roles, most recent first</caption>
+            <thead><tr><th scope="col">Rev · Date · Description</th></tr></thead>
+            <tbody>
+              {
+                experience.map((item, i) => {
+                  const rev = total - i;
+                  return (
+                    <tr class:list={{ current: item.status === "Current" }} style={`--d:${(0.45 + i * 0.07).toFixed(2)}s`}>
+                      <td>
+                        <a href={`#rev-${rev}`}>
+                          <span class="r">R{rev}</span>
+                          <span class="d">{periodStart(item.period)}</span>
+                          <span class="c">
+                            <strong>{item.company}</strong>
+                            {item.status && <span class="cur-tag">{item.status}</span>}
+                            <small>{item.role}</small>
+                          </span>
+                        </a>
+                      </td>
+                    </tr>
+                  );
+                })
+              }
+            </tbody>
+          </table>
+          <dl class="tb-meta">
+            <div><dt>Drawn by</dt><dd>{profile.name}</dd></div>
+            <div><dt>Location</dt><dd>{profile.location.split(",")[0]}, {profile.country}</dd></div>
+            <div><dt>Domains</dt><dd>{profile.domains.slice(0, 3).join(", ")}</dd></div>
+            <div><dt>Status</dt><dd>{profile.status}</dd></div>
+          </dl>
+        </aside>
       </div>
     </div>
   </div>
