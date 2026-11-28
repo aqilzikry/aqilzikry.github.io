@@ -48,7 +48,7 @@ export type BomPart = {
 
 export const profile = {
   name: "Aqilzikry Arman",
-  role: "Software engineer",
+  role: "Senior software engineer",
   roleFocus: "AI-augmented systems design",
   location: "Cyberjaya, Selangor",
   country: "Malaysia",
@@ -59,16 +59,16 @@ export const profile = {
   // Optional: drop a square photo in /public (e.g. /profile.jpg) and set its path here.
   photo: "" as string,
   startedYear: 2021,
-  status: "Open to senior roles",
+  status: "Open to architecture & lead roles",
   deepestIn: ".NET, C#, SQL Server",
   currently: "Architecting internal platforms for supervisors, workforce planning, and access control at RBC, delivered with agentic AI workflows.",
   headline: "I design and ship reliable enterprise systems, orchestrating AI coding agents to move from idea to production faster, without trading off quality.",
   summary:
-    "Software engineer focused on system design and architecture for enterprise platforms, using AI agents to accelerate delivery across .NET, SQL Server, and full-stack web development. Experience spans banking dashboards, payroll platforms, government portals, DevOps workflows, and machine-learning enabled products.",
+    "Senior software engineer focused on system design and architecture for enterprise platforms, using AI agents to accelerate delivery across .NET, SQL Server, and full-stack web development. Experience spans banking dashboards, payroll platforms, government portals, DevOps workflows, and machine-learning enabled products.",
   about: [
     "I'm a full-stack engineer whose focus has shifted from writing every line by hand to designing the system around it. My work spans the whole stack, from APIs and databases to the interfaces people use every day: payroll engines, banking dashboards, government portals, and internal tools.",
     "Today I treat AI coding agents as part of the team. I set the architecture, define the contracts and constraints, and delegate implementation, test generation, and refactoring to agents, then review the output with the same rigor I'd apply to any pull request. The result is more time on the decisions that matter (data models, service boundaries, security, and performance) and faster, higher-quality delivery.",
-    "Before that shift, I spent years in the details: tuning SQL Server queries, building CI/CD pipelines on Azure and AWS, and shipping production code across five teams. That hands-on depth is what lets me steer agents well and catch what they miss. I'm working toward a senior, architecture-focused role.",
+    "Before that shift, I spent years in the details: tuning SQL Server queries, building CI/CD pipelines on Azure and AWS, and shipping production code across five teams. That hands-on depth is what lets me steer agents well and catch what they miss. Now a senior engineer, I'm growing toward architecture and technical leadership.",
   ],
   domains: ["Banking", "Payroll", "Government", "Education"],
   signals: [
@@ -78,7 +78,7 @@ export const profile = {
     "Banking and government systems experience",
   ],
   nextRole:
-    "I'm working toward a senior, architecture-focused role. If you're hiring for one, or have a system that needs designing, I'd like to hear about it.",
+    "I'm a senior engineer growing toward architecture and technical leadership. If you're hiring for that kind of role, or have a system that needs designing, I'd like to hear about it.",
 };
 
 /** Most recent first. The experience section reads it oldest first, as revisions 1 to N. */
@@ -86,7 +86,7 @@ export const experience: Experience[] = [
   {
     slug: "rbc",
     company: "RBC",
-    role: "Software Engineer",
+    role: "Senior Software Engineer",
     period: "Nov 2025 - Present",
     location: "Putrajaya, Malaysia",
     status: "Current",
