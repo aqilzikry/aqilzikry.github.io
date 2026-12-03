@@ -12,6 +12,18 @@ export function initSite() {
   onScroll();
 
   const zoneLinks = document.querySelectorAll<HTMLAnchorElement>(".zones a[data-zone]");
+  // Press a zone's letter (A–F) to jump to that section.
+  document.addEventListener("keydown", (event) => {
+    if (event.defaultPrevented || event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
+    const target = event.target as HTMLElement | null;
+    if (target?.closest("input, textarea, select, [contenteditable]:not([contenteditable='false'])")) return;
+    const key = event.key.toUpperCase();
+    const link = Array.from(zoneLinks).find((a) => a.dataset.key === key);
+    if (!link || link.getAttribute("aria-current") === "page") return;
+    event.preventDefault();
+    link.click();
+  });
+
   const reveals = document.querySelectorAll<HTMLElement>("[data-reveal], [data-stamp]");
 
   if ("IntersectionObserver" in window) {

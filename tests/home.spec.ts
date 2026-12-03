@@ -1,6 +1,17 @@
 import { expect, test } from "@playwright/test";
 
 test.describe("Home page", () => {
+  test("zone letters jump to their sections", async ({ page }) => {
+    await page.setViewportSize({ width: 1360, height: 860 });
+    await page.goto("/");
+
+    for (const [key, zone] of [["c", "projects"], ["F", "contact"], ["a", "about"]]) {
+      await page.keyboard.press(key);
+      await expect(page).toHaveURL(new RegExp(`#${zone}$`));
+      await expect(page.locator(`#${zone}`)).toBeInViewport();
+    }
+  });
+
   test("hero revision table links to every role", async ({ page }) => {
     await page.goto("/");
 
