@@ -31,7 +31,15 @@ const zones = [
           const href = z.zone === "tools" && page === "tools" ? "/tools/" : `${base}#${z.zone}`;
           const current = page === "tools" && z.zone === "tools";
           return (
-            <a href={href} data-zone={z.zone} class:list={{ on: current }} aria-current={current ? "page" : undefined}>
+            <a
+              href={href}
+              data-zone={z.zone}
+              data-key={z.letter}
+              class:list={{ on: current }}
+              aria-current={current ? "page" : undefined}
+              aria-keyshortcuts={z.letter}
+              title={`${z.label} (${z.letter})`}
+            >
               <i aria-hidden="true">{z.letter}</i>
               <span>{z.label}</span>
             </a>
